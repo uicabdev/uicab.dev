@@ -83,38 +83,47 @@ un ancla (el siguiente Tab continúa desde ahí); al no ser controles, no dibuja
 
 ---
 
-## Tipografía (Google Fonts)
+## Tipografía (Google Fonts) — PRUEBA: Manrope como única familia
 
-| Rol | Fuente | Peso | Respaldo |
-|---|---|---|---|
-| Títulos, cita del Hero, wordmark, email de Contact | **Fraunces** | 600–700 | Georgia, serif |
-| Cuerpo y UI | **Inter** | 400 texto, 500 énfasis | system-ui |
-| Evidencia y fechas | **JetBrains Mono** | 400 | ui-monospace, Consolas |
+> Rama de prueba (`test/fuente-manrope`). La especificación de pesos es del autor; sustituye a
+> Fraunces + Inter + JetBrains Mono. Si la prueba no convence, esta rama se descarta.
+
+Una sola familia, **Manrope**, cargada en 400, 500, 600 y 700. Respaldo: `system-ui`. JetBrains
+Mono ya no se carga; `--font-mono` queda con fuentes del sistema por si un caso incluye código.
+
+| Elemento | Fuente | Peso |
+|---|---|---|
+| H1 | Manrope | 600–700 (hoy 700) |
+| H2 | Manrope | 600 |
+| H3 | Manrope | 600 |
+| Texto | Manrope | 400 |
+| Texto secundario | Manrope | 400–500 |
+| Labels / metadata | Manrope | 500–600 (hoy 500) |
+| Botones | Manrope | 600 |
 
 ### Escala (tal como está construida)
 | Uso | Tamaño | Peso |
 |---|---|---|
-| Nombre del Hero | 2.25rem, 3rem en `md` | 700 |
+| Nombre del Hero (H1) | 2.25rem, 3rem en `md` | 700 |
 | Propuesta de valor (cita del Hero) | 1.5rem, balanceada | 600 |
-| Título de sección (h2) | 1.875rem | 700 |
-| Título de Contact | 2.25rem, 3rem en `md` | 700 |
+| Título de sección (H2) | 1.875rem | 600 |
+| Título de Contact (H2) | 2.25rem, 3rem en `md` | 600 |
 | Email de Contact | 1.875rem, 3rem en `md` | 700 |
-| Título de tarjeta y de categoría (h3) | 1.125–1.25rem | 700 |
-| Título del caso de estudio (h1) | 1.875rem, 2.25rem en `md` | 700 |
+| Título de tarjeta y de categoría (H3), empresa en Experience | 1.125–1.25rem | 600 |
+| Título del caso de estudio (H1) | 1.875rem, 2.25rem en `md` | 700 |
 | Texto de lectura | 1rem, interlineado 1.625 | 400 |
-| Etiquetas, enlaces, botones | 0.875rem | 400–500 |
-| Selector de idioma | 0.75rem mayúsculas, tracking | 500 |
-| Mono (evidencia, períodos) | 0.8125rem / 0.875rem | 400 |
+| Etiquetas y metadatos (nav, "Disponible", etiqueta de estado, período, evidencia) | 0.75–0.875rem | 500 |
+| Botones (CTA y CV) | 0.75–0.875rem | 600 |
 
 ### Reglas
-- **Solo Fraunces pone títulos.** El rol y otros metadatos van en Inter.
-- **Mono significa evidencia o dato** (líneas "Respaldado por", períodos). Nunca decorativo.
-- Solo se cargan los pesos 600/700 de Fraunces: no usar `font-medium` con `font-heading`.
+- **Una sola familia:** la jerarquía la dan el tamaño y el peso, no el cambio de fuente.
+- **Sin cursiva:** Manrope no tiene itálica real y el navegador la fabricaría inclinando las
+  letras. La nota al pie de Experience dejó de ir en cursiva.
+- Solo se cargan los pesos 400, 500, 600 y 700: no usar otros.
 - Comillas tipográficas (“ ” ’): la cita del Hero las convierte al renderizar; el texto
   fuente conserva las comillas rectas tal como el autor lo escribió.
 - Líneas de texto: `text-wrap: balance` en `h1`–`h3` (costoso, solo en títulos cortos) y
-  `text-wrap: pretty` en `p` y `li`. Es mejora progresiva. Medido a 390px: palabras sueltas al
-  final de línea en 9 de 24 bloques antes, 1 de 24 después.
+  `text-wrap: pretty` en `p` y `li`. Es mejora progresiva.
 
 ---
 
@@ -153,7 +162,7 @@ un ancla (el siguiente Tab continúa desde ahí); al no ser controles, no dibuja
 ## Componentes
 
 - **Tarjeta de proyecto:** fondo `surface`, sin radio ni sombra; padding 24px (32px en
-  `md`). Título Fraunces, descripción 14px apagada y, debajo, la primera frase literal de la
+  `md`). Título Manrope, descripción 14px apagada y, debajo, la primera frase literal de la
   sección "El problema" del caso (tomada del markdown, con su encabezado, limitada a 3
   líneas), y el enlace "Ver caso de estudio →" en `primary` con la flecha que se desplaza
   4px al hover. Entrada escalonada 60ms. No se escribe texto nuevo para la tarjeta.
@@ -172,11 +181,11 @@ un ancla (el siguiente Tab continúa desde ahí); al no ser controles, no dibuja
 - **Foto del Hero:** `fetchpriority="high"` (es el LCP en escritorio; pasa de prioridad Media a
   Alta). Nunca `loading="lazy"` en ella.
 - **Banda de cierre (Contact + Footer):** fondo `primary-dark`, titular blanco, texto en
-  `surface`, email como elemento más grande (Fraunces 700, subrayado 2px `surface-muted`,
+  `surface`, email como elemento más grande (Manrope 700, subrayado 2px `surface-muted`,
   `break-all`), disponibilidad en una línea separada por " · " y enlaces sociales en
   versión inversa.
 - **Página de caso:** columna de 768px, enlace de regreso, h1, descripción y cuerpo del
-  markdown (secciones en h2 Fraunces 1.25rem, párrafos en `primary-dark`). Al final: tarjeta
+  markdown (secciones en h2 Manrope 1.25rem, párrafos en `primary-dark`). Al final: tarjeta
   "Siguiente proyecto" (por orden; el último vuelve al primero) y la misma banda oscura de
   Contact de la home, para que el cierre conserve su peso. Los párrafos del cuerpo rompen
   URLs largas (`overflow-wrap: anywhere`) para no desbordar en móvil.
@@ -234,7 +243,7 @@ tiene su propia página (`pages/{es,en}/work/[slug].astro`, Content Layer).
 Heredados de `CLAUDE.md` y no derogados por el rediseño. Ya no aplica "dark mode como base".
 
 **Sí:** esquinas rectas y superficies planas; tinta verde para el texto; tipografía como
-jerarquía principal; espaciado generoso; mono solo para evidencia; movimiento condicionado
+jerarquía principal; espaciado generoso; movimiento condicionado
 a `prefers-reduced-motion`.
 
 **No:** colores o fuentes fuera de este documento; sombras, gradientes o esquinas
@@ -251,6 +260,7 @@ Decidido por mérito, no por precedencia:
 | Botón secundario con borde `surface-muted` (1.44:1) | Se corrigió el código a la especificación: borde `primary` |
 | Tarjetas en blanco (especificación) vs. `surface` (código) | Gana el código: el blanco sobre el fondo da 1.05:1; la especificación se actualizó |
 | Rol de Experience en Fraunces 500 (peso no cargado) | Ni una ni otra: pasó a Inter 500, porque el rol es metadato |
+| **Prueba:** una sola familia, Manrope, con la tabla de pesos del autor | Se probó sobre el sitio en la rama `test/fuente-manrope`: 16 roles verificados en el navegador contra la tabla; sustituye a Fraunces + Inter + JetBrains Mono. Pendiente de que el autor decida si se adopta |
 | Sin estilo de foco propio | Se añadió un foco global (ver Foco) |
 | Etiquetas de accesibilidad con texto fijo en dos idiomas | Se movieron a `ui.ts`, en el idioma de la página |
 | Hero de pantalla completa con scroll-hint | Se quitaron: añadían ~300px vacíos y una acción sin función |
@@ -267,7 +277,7 @@ Decidido por mérito, no por precedencia:
 - Valores sueltos fuera de escala: `text-[0.8125rem]`, `z-[100]`.
 - Títulos de Approach en inglés dentro de la página en español y "líneas de criterio" por
   categoría sin redactar: contenido del autor, pendiente.
-- Dos pesos de Fraunces casi iguales (700 y 600) en la primera vista del Hero.
+- Dos pesos de Manrope casi iguales (700 y 600) en la primera vista del Hero.
 - Navegación con etiquetas de ~16–19 caracteres (p. ej. una traducción al alemán) desborda a
   768px; solo importaría si se añade un idioma.
 - Sin verificar en un dispositivo físico: destello al tocar, color de la barra del navegador
