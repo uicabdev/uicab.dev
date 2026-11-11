@@ -22,7 +22,7 @@ const availability = [
   <div class="mx-auto max-w-5xl px-6 pb-6 pt-28">
     <div data-reveal="fade" class="flex max-w-3xl flex-col gap-10">
 
-      <h2 class="font-heading text-4xl font-bold text-white md:text-5xl">
+      <h2 class="font-heading text-4xl font-semibold text-white md:text-5xl">
         {t('contact.title')}
       </h2>
 
@@ -38,7 +38,7 @@ const availability = [
       </a>
 
       <div class="flex flex-col gap-6">
-        <p class="text-sm text-surface">{availability.join(' · ')}</p>
+        <p class="text-sm font-medium text-surface">{availability.join(' · ')}</p>
         <SocialLinks tone="inverse" lang={lang} />
       </div>
 

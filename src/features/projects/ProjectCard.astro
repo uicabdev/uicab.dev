@@ -28,11 +28,11 @@ const excerpt = (firstParagraph.match(/^.*?[.!?](?=\s|$)/s)?.[0] ?? firstParagra
 >
   <a href={href} class="press group block p-6 md:p-8">
     <div class="flex flex-wrap items-start justify-between gap-3">
-      <h3 class="font-heading text-lg font-bold text-primary-dark">
+      <h3 class="font-heading text-lg font-semibold text-primary-dark">
         {project.data.title}
       </h3>
       {project.data.status === 'in-progress' && (
-        <span class="shrink-0 border border-primary px-2 py-0.5 text-xs text-primary">
+        <span class="shrink-0 border border-primary px-2 py-0.5 text-xs font-medium text-primary">
           {t('projects.status.inprogress')}
         </span>
       )}
