@@ -128,7 +128,9 @@ un ancla (el siguiente Tab continúa desde ahí); al no ser controles, no dibuja
 - Patrón de sección: `grid md:grid-cols-[1fr_2fr]` con título sticky (`top-24`) a la
   izquierda (Proyectos, Experience, About). En Experience esa columna lleva además
   empresa, rol y período, para no repetir un título solo. Approach: 3 columnas en `md`.
-  Hero: 2 columnas con foto cuadrada (224px, 288px en `md`) y altura de su contenido (sin
+  Hero: 2 columnas con foto cuadrada (224px, 288px en `md`) sobre un panel `surface` con
+  borde de 1px `surface-muted` (el recorte transparente con camisa negra dejaba un corte
+  duro contra `background`; el panel lo enmarca sin gradientes ni máscaras) y altura de su contenido (sin
   pantalla completa ni scroll-hint), de modo que la primera tarjeta asoma bajo el pliegue.
 - Un solo breakpoint de layout: `md` (768px). Por debajo, todo en una columna y menú
   hamburguesa.
